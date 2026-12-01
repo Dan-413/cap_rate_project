@@ -46,9 +46,9 @@ class DataService {
     processData(rawData) {
         // Filter valid data - must have proper year, half, and cap rates
         const validData = rawData.filter(row => {
-            // Must have valid year (2020-2025)
+            // Must have valid year (2020-2030), matching the parser's accepted range
             const year = parseInt(row.Report_Year);
-            if (isNaN(year) || year < 2020 || year > 2025) return false;
+            if (isNaN(year) || year < 2020 || year > 2030) return false;
             
             // Must have valid half (1 or 2)
             const half = parseInt(row.Report_Half);
